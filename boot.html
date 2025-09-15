@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransAuth - Secure Authentication Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+       
+        .header {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-custom {
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .shield-icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #666 !important;
+            font-weight: 400;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 20px;
+        }
+
+    
+        .hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 500px;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 80px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .hero-image img {
+            max-width: 350px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+      
+        .solve-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .solve-section h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .solve-section p {
+            font-size: 16px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .vision-section {
+            background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            min-height: 300px;
+        }
+
+        .vision-overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .vision-section h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .vision-section .highlight {
+            color: white;
+            font-weight: 600;
+        }
+
+        .vision-section p {
+            font-size: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .use-cases-section {
+            padding: 80px 0;
+            background: #f5f5f5;
+        }
+
+        .use-cases-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 300;
+        }
+
+        .use-cases-section > .container > p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .use-case-item {
+            padding: 0;
+            background: transparent;
+            margin-bottom: 20px;
+        }
+
+        .use-cases-left .use-case-item {
+            text-align: right;
+        }
+
+        .use-cases-right .use-case-item {
+            text-align: left;
+        }
+
+        .use-case-item h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .use-case-item p {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+      
+        .phone-mockup {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-frame {
+            width: 180px;
+            height: 320px;
+            background: #333;
+            border-radius: 25px;
+            padding: 15px;
+            position: relative;
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: #555;
+            border-radius: 2px;
+        }
+
+        .phone-frame::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            border: 1px solid #555;
+            border-radius: 50%;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #1e88e5;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .app-interface {
+            text-align: center;
+            color: white;
+        }
+
+        .app-interface .shield-logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .app-interface h3 {
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+       
+        .users-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .users-section h2 {
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #333;
+            font-weight: 300;
+        }
+
+        .user-card {
+            background: transparent;
+            padding: 0;
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .user-icon {
+            font-size: 24px;
+            color: #1e88e5;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e3f2fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-card h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .user-card p {
+            color: #666;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .challenges-section {
+            padding: 60px 0;
+            background: #1e88e5;
+            color: white;
+        }
+
+        .challenges-section h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        .challenges-section .highlight {
+            color: white;
+            font-weight: 600;
+        }
+
+        .challenge-item h3 {
+            font-size: 16px;
+            font-weight: 400;
+            padding: 0;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 400;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-logo .logo {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 600;
+            justify-content: center;
+        }
+
+        .footer-logo .shield-icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero {
+                min-height: 400px;
+            }
+            
+            .solve-section h2,
+            .vision-section h2,
+            .use-cases-section h2,
+            .users-section h2,
+            .challenges-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+                <a class="logo navbar-brand" href="#">
+                    <div class="shield-icon">&#x1F6E1;</div>
+                    <span>TransAuth</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#home">HOME</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#solutions">SOLUTIONS</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#use">USE</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#company">SUPPORT</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">ABOUT</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title">USE</h1>
+                        <p class="hero-subtitle">Let us help you get to know TransAuth better</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="hero-image">
+                        <img src="D:\ranar\OneDrive\Desktop\template\image\123" alt="" class="img-fluid"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solve-section text-center">
+        <div class="container">
+            <h2>Built to Solve <span class="highlight">Emerging Problems</span></h2>
+            <p>New technology and business models continue to emerge, providing new opportunities for growth and innovation. However, they also bring new challenges and risks that need to be addressed.</p>
+        </div>
+    </section>
+
+    <section class="vision-section">
+        <div class="vision-overlay text-center">
+            <div class="container">
+                <h2>Our <span class="highlight">Vision</span></h2>
+                <p>We are building a world in which automation can improve both security and user experience of user with flexible approaches to allow additional protection where it once seemed impractical. everything that needs secure access it just few clicks away.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="use-cases-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Use <span class="highlight">Cases</span></h2>
+                <p>Take Advantage of flexible,powerful platform that can take practically any access control challenges. The only limitation is your imagination.</p>
+            </div>
+            
+            <div class="row align-items-start">
+                <div class="col-lg-4">
+                    <div class="use-cases-left">
+                        <div class="use-case-item">
+                            <h3>Secure Authentication</h3>
+                            <p>Multi-factor authentication with biometric verification for enhanced security without compromising user experience.</p>
+                        </div>
+                        <div class="use-case-item">
+                            <h3>Identity Verification</h3>
+                            <p>Real-time identity verification using advanced algorithms and machine learning for fraud prevention.</p>
+                        </div>
+                        <div class="use-case-item">
+                            <h3>Access Control</h3>
+                            <p> access control systems that adapt to user behavior and risk assessment in real-time.</p>
+                        </div>
+                        <div class="use-case-item">
+                            <h3>Digital Signatures</h3>
+                            <p>Cryptographically secure digital signatures for document authentication and non-repudiation.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 text-center">
+                    <div class="phone-mockup">
+                        <div class="phone-frame">
+                            <div class="phone-screen">
+                                <div class="app-interface">
+                                    <div class="shield-logo">&#x1F6E1;</div>
+                                    <h3>TransAuth</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="use-cases-right">
+                        <div class="use-case-item">
+                            <h3>Secure Messaging</h3>
+                            <p>End-to-end encrypted messaging with perfect forward secrecy and message authentication.</p>
+                        </div>
+                        <div class="use-case-item">
+                            <h3>Data Protection</h3>
+                            <p>Advanced encryption and data loss prevention to protect sensitive information at rest and in transit.</p>
+                        </div>
+                        <div class="use-case-item">
+                            <h3>Compliance Management</h3>
+                            <p>Automated compliance monitoring and reporting for regulatory requirements and industry standards.</p>
+                        </div>
+                        <div class="use-case-item">
+                            <h3>Risk Assessment</h3>
+                            <p>Continuous risk assessment and adaptive security measures based on behavioral analytics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="users-section">
+        <div class="container">
+            <h2 class="text-center">Users We <span class="highlight">Help</span></h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="user-card">
+                        <div class="user-icon">&#x1F468;&#x200D;&#x1F4BC;</div>
+                        <div>
+                            <h3>IT STAFF</h3>
+                            <p>IT professionals who need robust security solutions that are easy to implement and manage across their organization's infrastructure.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="user-card">
+                        <div class="user-icon">&#x1F465;</div>
+                        <div>
+                            <h3>EMPLOYEES</h3>
+                            <p>End users who require seamless authentication experiences without compromising on security or productivity in their daily workflows.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="user-card">
+                        <div class="user-icon">&#x1F91D;</div>
+                        <div>
+                            <h3>PARTNERS</h3>
+                            <p>Business partners and third-party integrators who need secure access to shared resources and collaborative platforms.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="user-card">
+                        <div class="user-icon">&#x1F3D7;&#xFE0F;</div>
+                        <div>
+                            <h3>CONTRACTORS</h3>
+                            <p>External contractors and consultants who require temporary but secure access to specific systems and data.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="user-card">
+                        <div class="user-icon">&#x1F464;</div>
+                        <div>
+                            <h3>CUSTOMERS</h3>
+                            <p>End customers who expect secure, fast, and reliable authentication when accessing services and applications.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="challenges-section text-center">
+        <div class="container">
+            <h2>Challenges We <span class="highlight">Solve</span></h2>
+            
+            <div class="row mt-4">
+                <div class="col-lg-4">
+                    <div class="challenge-column">
+                        <div class="challenge-item">
+                            <h3>• unlocked computers</h3>
+                        </div>
+                        <div class="challenge-item">
+                            <h3>• Access control</h3>
+                        </div>
+                        <div class="challenge-item">
+                            <h3>• Risk Management</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="challenge-column">
+                        <div class="challenge-item">
+                            <h3>• security compliance</h3>
+                        </div>
+                        <div class="challenge-item">
+                            <h3>• user authentication</h3>
+                        </div>
+                        <div class="challenge-item">
+                            <h3>• securing data of employee</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="challenge-column">
+                        <div class="challenge-item">
+                            <h3>• Password fatigue</h3>
+                        </div>
+                        <div class="challenge-item">
+                            <h3>• Security breaches</h3>
+                        </div>
+                        <div class="challenge-item">
+                            <h3>• User experience</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="footer-section">
+                        <h3>Contact us</h3>
+                        <ul>
+                            <li>&#x1F4E7; info@walstartechnologies.com</li>
+                            <li>&#x1F4F1; 07775032331</li>
+                            <li>&#x1F4CD; shivaji park,kolhapur</li>
+                            <li>&#x1F310; www.walstartechnologies.com</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <div class="footer-section">
+                        <h3>Popular Posts</h3>
+                        <ul>
+                            <li><a href="#">Reasons You Need Multi-Factor</a></li>
+                            <li><a href="#">Passwordless Authentication Guide</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <div class="footer-section">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="#">HOME</a></li><hr>
+                            <li><a href="#">SOLUTIONS</a></li><hr>
+                            <li><a href="#">USE</a></li><hr>
+                            <li><a href="#">ABOUT</a></li><hr>
+                            <li><a href="#">SUPPORT</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <div class="footer-logo">
+                        <div class="logo">
+                            <div class="shield-icon">&#x1F6E1;</div>
+                            <span>TransAuth</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
